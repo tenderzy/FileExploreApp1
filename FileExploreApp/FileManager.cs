@@ -16,6 +16,11 @@ namespace FileExploreApp
             RefreshCurrentView();
         }
 
+        public string GetCurrentDirectory()
+        {
+            return _currentDirectory;
+        }
+
         public void RefreshCurrentView()
         {
             _listView.Items.Clear();
@@ -23,6 +28,9 @@ namespace FileExploreApp
             if (Directory.GetParent(_currentDirectory) != null)
             {
                 var upItem = new ListViewItem("..");
+                upItem.SubItems.Add("Папка");
+                upItem.SubItems.Add("");
+                upItem.Tag = "..";
                 upItem.ForeColor = System.Drawing.Color.Gray;
                 _listView.Items.Add(upItem);
             }
@@ -34,6 +42,7 @@ namespace FileExploreApp
                     DirectoryInfo dirInfo = new DirectoryInfo(dir);
                     ListViewItem item = new ListViewItem(dirInfo.Name);
                     item.SubItems.Add("Папка");
+                    item.SubItems.Add(dirInfo.LastWriteTime.ToString());
                     item.Tag = dirInfo.FullName;
                     _listView.Items.Add(item);
                 }
@@ -43,6 +52,7 @@ namespace FileExploreApp
                     FileInfo fileInfo = new FileInfo(file);
                     ListViewItem item = new ListViewItem(fileInfo.Name);
                     item.SubItems.Add(fileInfo.Length.ToString() + " байт");
+                    item.SubItems.Add(fileInfo.LastWriteTime.ToString());
                     item.Tag = fileInfo.FullName;
                     _listView.Items.Add(item);
                 }
@@ -124,6 +134,21 @@ namespace FileExploreApp
                     MessageBox.Show($"Ошибка: {ex.Message}");
                 }
             }
+        }
+
+        public void RenameSelectedItem()
+        {
+            MessageBox.Show("Функция переименования временно недоступна.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        public void SortByName()
+        {
+            MessageBox.Show("Функция сортировки временно недоступна.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        public void SortByDate()
+        {
+            MessageBox.Show("Функция сортировки временно недоступна.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
