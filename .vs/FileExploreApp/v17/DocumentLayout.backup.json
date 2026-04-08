@@ -7,15 +7,15 @@
       "RelativeMoniker": "D:0:0:{F2471537-F29A-47B0-BBA6-5A5FFB53C5B2}|FileExploreApp\\FileExploreApp.csproj|solutionrelative:fileexploreapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F2471537-F29A-47B0-BBA6-5A5FFB53C5B2}|FileExploreApp\\FileExploreApp.csproj|c:\\users\\artem\\onedrive\\desktop\\fileexploreapp\\fileexploreapp\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{F2471537-F29A-47B0-BBA6-5A5FFB53C5B2}|FileExploreApp\\FileExploreApp.csproj|C:\\Users\\artem\\OneDrive\\Desktop\\FileExploreApp\\fileexploreapp\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F2471537-F29A-47B0-BBA6-5A5FFB53C5B2}|FileExploreApp\\FileExploreApp.csproj|solutionrelative:fileexploreapp\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F2471537-F29A-47B0-BBA6-5A5FFB53C5B2}|FileExploreApp\\FileExploreApp.csproj|c:\\users\\artem\\onedrive\\desktop\\fileexploreapp\\fileexploreapp\\mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{F2471537-F29A-47B0-BBA6-5A5FFB53C5B2}|FileExploreApp\\FileExploreApp.csproj|C:\\Users\\artem\\OneDrive\\Desktop\\FileExploreApp\\fileexploreapp\\mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F2471537-F29A-47B0-BBA6-5A5FFB53C5B2}|FileExploreApp\\FileExploreApp.csproj|solutionrelative:fileexploreapp\\mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F2471537-F29A-47B0-BBA6-5A5FFB53C5B2}|FileExploreApp\\FileExploreApp.csproj|c:\\users\\artem\\onedrive\\desktop\\fileexploreapp\\fileexploreapp\\filemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{F2471537-F29A-47B0-BBA6-5A5FFB53C5B2}|FileExploreApp\\FileExploreApp.csproj|C:\\Users\\artem\\OneDrive\\Desktop\\FileExploreApp\\fileexploreapp\\filemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F2471537-F29A-47B0-BBA6-5A5FFB53C5B2}|FileExploreApp\\FileExploreApp.csproj|solutionrelative:fileexploreapp\\filemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -38,8 +38,7 @@
               "RelativeToolTip": "FileExploreApp\\MainForm.Designer.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-08T19:28:41.979Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-08T19:28:41.979Z"
             },
             {
               "$type": "Document",
@@ -64,8 +63,7 @@
               "RelativeToolTip": "FileExploreApp\\Form1.cs",
               "ViewState": "AgIAAGMAAAAAAAAAAAAswHUAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-08T19:23:02.749Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-08T19:23:02.749Z"
             },
             {
               "$type": "Document",
@@ -77,8 +75,7 @@
               "RelativeToolTip": "FileExploreApp\\FileManager.cs",
               "ViewState": "AgIAAIUAAAAAAAAAAAAowJkAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-08T19:15:29.032Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-08T19:15:29.032Z"
             }
           ]
         }
