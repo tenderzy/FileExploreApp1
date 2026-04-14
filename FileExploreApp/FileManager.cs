@@ -1,6 +1,8 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using System.Windows.Forms;
+using Microsoft.VisualBasic;
 
 namespace FileExploreApp
 {
@@ -8,6 +10,7 @@ namespace FileExploreApp
     {
         private string _currentDirectory;
         private ListView _listView;
+        private string _currentSortMode = "name"; // name, date
 
         public FileManager(ListView listView)
         {
@@ -37,6 +40,8 @@ namespace FileExploreApp
 
             try
             {
+                var items = new System.Collections.Generic.List<ListViewItem>();
+
                 foreach (string dir in Directory.GetDirectories(_currentDirectory))
                 {
                     DirectoryInfo dirInfo = new DirectoryInfo(dir);
@@ -44,7 +49,7 @@ namespace FileExploreApp
                     item.SubItems.Add("Папка");
                     item.SubItems.Add(dirInfo.LastWriteTime.ToString());
                     item.Tag = dirInfo.FullName;
-                    _listView.Items.Add(item);
+                    items.Add(item);
                 }
 
                 foreach (string file in Directory.GetFiles(_currentDirectory))
@@ -54,8 +59,25 @@ namespace FileExploreApp
                     item.SubItems.Add(fileInfo.Length.ToString() + " байт");
                     item.SubItems.Add(fileInfo.LastWriteTime.ToString());
                     item.Tag = fileInfo.FullName;
-                    _listView.Items.Add(item);
+                    items.Add(item);
                 }
+
+                // Применяем текущую сортировку
+                if (_currentSortMode == "name")
+                {
+                    items = items.OrderBy(i => i.Text).ToList();
+                }
+                else if (_currentSortMode == "date")
+                {
+                    items = items.OrderBy(i =>
+                    {
+                        if (DateTime.TryParse(i.SubItems[2].Text, out DateTime date))
+                            return date;
+                        return DateTime.MinValue;
+                    }).ToList();
+                }
+
+                _listView.Items.AddRange(items.ToArray());
             }
             catch (Exception ex)
             {
@@ -88,7 +110,7 @@ namespace FileExploreApp
             {
                 dialog.InitialDirectory = _currentDirectory;
                 dialog.Title = "Создать новый файл";
-                dialog.Filter = "Текстовые файлы (*.txt)|*.txt";
+                dialog.Filter = "Текстовые файлы (*.txt)|*.txt|Все файлы (*.*)|*.*";
                 if (dialog.ShowDialog() == DialogResult.OK)
                 {
                     try
@@ -138,17 +160,64 @@ namespace FileExploreApp
 
         public void RenameSelectedItem()
         {
-            MessageBox.Show("Функция переименования временно недоступна.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (_listView.SelectedItems.Count == 0)
+            {
+                MessageBox.Show("Выберите файл или папку для переименования.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            ListViewItem selectedItem = _listView.SelectedItems[0];
+            string oldPath = selectedItem.Tag?.ToString();
+
+            if (string.IsNullOrEmpty(oldPath) || selectedItem.Text == "..")
+            {
+                MessageBox.Show("Невозможно переименовать этот элемент.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            string newName = Microsoft.VisualBasic.Interaction.InputBox(
+                "Введите новое имя:",
+                "Переименование",
+                selectedItem.Text,
+                -1, -1);
+
+            if (string.IsNullOrEmpty(newName)) return;
+
+            try
+            {
+                string directory = Path.GetDirectoryName(oldPath);
+                string newPath = Path.Combine(directory, newName);
+
+                if (File.Exists(oldPath))
+                {
+                    File.Move(oldPath, newPath);
+                }
+                else if (Directory.Exists(oldPath))
+                {
+                    Directory.Move(oldPath, newPath);
+                }
+
+                RefreshCurrentView();
+                MessageBox.Show("Элемент успешно переименован!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка переименования: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         public void SortByName()
         {
-            MessageBox.Show("Функция сортировки временно недоступна.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            _currentSortMode = "name";
+            RefreshCurrentView();
+            MessageBox.Show("Сортировка по имени применена.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         public void SortByDate()
         {
-            MessageBox.Show("Функция сортировки временно недоступна.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            _currentSortMode = "date";
+            RefreshCurrentView();
+            MessageBox.Show("Сортировка по дате применена.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
