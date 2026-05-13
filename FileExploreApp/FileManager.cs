@@ -1,16 +1,16 @@
 ﻿using System;
 using System.IO;
-using System.Linq;
 using System.Windows.Forms;
-using Microsoft.VisualBasic;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace FileExploreApp
 {
     public class FileManager
     {
-        private string _currentDirectory;
         private ListView _listView;
-        private string _currentSortMode = "name"; // name, date
+        private string _currentDirectory;
+        private string _currentSortMode = "name"; // "name" или "date"
 
         public FileManager(ListView listView)
         {
@@ -24,60 +24,125 @@ namespace FileExploreApp
             return _currentDirectory;
         }
 
+        private List<FileSystemInfo> GetItems()
+        {
+            var items = new List<FileSystemInfo>();
+
+            try
+            {
+                // Добавляем папки
+                var directories = Directory.GetDirectories(_currentDirectory);
+                foreach (var dir in directories)
+                {
+                    items.Add(new DirectoryInfo(dir));
+                }
+
+                // Добавляем файлы
+                var files = Directory.GetFiles(_currentDirectory);
+                foreach (var file in files)
+                {
+                    items.Add(new FileInfo(file));
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка доступа к директории: {ex.Message}");
+            }
+
+            return items;
+        }
+
+        private List<FileSystemInfo> SortItems(List<FileSystemInfo> items)
+        {
+            if (_currentSortMode == "name")
+            {
+                // Папки сверху, затем файлы
+                var folders = items.Where(x => x is DirectoryInfo).ToList();
+                var files = items.Where(x => x is FileInfo).ToList();
+
+                // Сортируем с учетом: сначала латиница, потом кириллица
+                var sortedFolders = SortWithLatinFirst(folders);
+                var sortedFiles = SortWithLatinFirst(files);
+
+                var result = new List<FileSystemInfo>();
+                result.AddRange(sortedFolders);
+                result.AddRange(sortedFiles);
+                return result;
+            }
+            else if (_currentSortMode == "date")
+            {
+                // Папки сверху, затем файлы, сортировка по дате
+                var folders = items.Where(x => x is DirectoryInfo).OrderByDescending(x => x.LastWriteTime).ToList();
+                var files = items.Where(x => x is FileInfo).OrderByDescending(x => x.LastWriteTime).ToList();
+
+                var result = new List<FileSystemInfo>();
+                result.AddRange(folders);
+                result.AddRange(files);
+                return result;
+            }
+
+            return items;
+        }
+
+        private List<FileSystemInfo> SortWithLatinFirst(List<FileSystemInfo> items)
+        {
+            // Разделяем на латиницу и кириллицу
+            var latinItems = items.Where(x => IsLatin(x.Name)).OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase).ToList();
+            var cyrillicItems = items.Where(x => !IsLatin(x.Name)).OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase).ToList();
+
+            var result = new List<FileSystemInfo>();
+            result.AddRange(latinItems);
+            result.AddRange(cyrillicItems);
+            return result;
+        }
+
+        private bool IsLatin(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return false;
+
+            // Проверяем первый символ имени
+            char firstChar = text[0];
+
+            // Латинские буквы (A-Z, a-z)
+            return (firstChar >= 'A' && firstChar <= 'Z') || (firstChar >= 'a' && firstChar <= 'z');
+        }
+
         public void RefreshCurrentView()
         {
             _listView.Items.Clear();
 
-            if (Directory.GetParent(_currentDirectory) != null)
+            // Добавляем ".." для перехода вверх
+            if (_currentDirectory != Path.GetPathRoot(_currentDirectory))
             {
-                var upItem = new ListViewItem("..");
+                ListViewItem upItem = new ListViewItem("..");
+                upItem.Tag = Directory.GetParent(_currentDirectory)?.FullName;
                 upItem.SubItems.Add("Папка");
                 upItem.SubItems.Add("");
-                upItem.Tag = "..";
-                upItem.ForeColor = System.Drawing.Color.Gray;
                 _listView.Items.Add(upItem);
             }
 
             try
             {
-                var items = new System.Collections.Generic.List<ListViewItem>();
+                var items = GetItems();
+                var sortedItems = SortItems(items);
 
-                foreach (string dir in Directory.GetDirectories(_currentDirectory))
+                foreach (var item in sortedItems)
                 {
-                    DirectoryInfo dirInfo = new DirectoryInfo(dir);
-                    ListViewItem item = new ListViewItem(dirInfo.Name);
-                    item.SubItems.Add("Папка");
-                    item.SubItems.Add(dirInfo.LastWriteTime.ToString());
-                    item.Tag = dirInfo.FullName;
-                    items.Add(item);
-                }
+                    ListViewItem listItem = new ListViewItem(item.Name);
+                    listItem.Tag = item.FullName;
 
-                foreach (string file in Directory.GetFiles(_currentDirectory))
-                {
-                    FileInfo fileInfo = new FileInfo(file);
-                    ListViewItem item = new ListViewItem(fileInfo.Name);
-                    item.SubItems.Add(fileInfo.Length.ToString() + " байт");
-                    item.SubItems.Add(fileInfo.LastWriteTime.ToString());
-                    item.Tag = fileInfo.FullName;
-                    items.Add(item);
-                }
-
-                // Применяем текущую сортировку
-                if (_currentSortMode == "name")
-                {
-                    items = items.OrderBy(i => i.Text).ToList();
-                }
-                else if (_currentSortMode == "date")
-                {
-                    items = items.OrderBy(i =>
+                    if (item is DirectoryInfo)
                     {
-                        if (DateTime.TryParse(i.SubItems[2].Text, out DateTime date))
-                            return date;
-                        return DateTime.MinValue;
-                    }).ToList();
-                }
+                        listItem.SubItems.Add("Папка");
+                    }
+                    else if (item is FileInfo file)
+                    {
+                        listItem.SubItems.Add(FormatFileSize(file.Length));
+                    }
 
-                _listView.Items.AddRange(items.ToArray());
+                    listItem.SubItems.Add(item.LastWriteTime.ToString("dd.MM.yyyy HH:mm:ss"));
+                    _listView.Items.Add(listItem);
+                }
             }
             catch (Exception ex)
             {
@@ -85,22 +150,35 @@ namespace FileExploreApp
             }
         }
 
+        private string FormatFileSize(long bytes)
+        {
+            if (bytes < 1024)
+                return $"{bytes} Б";
+            else if (bytes < 1024 * 1024)
+                return $"{bytes / 1024.0:F1} КБ";
+            else if (bytes < 1024 * 1024 * 1024)
+                return $"{bytes / (1024.0 * 1024):F1} МБ";
+            else
+                return $"{bytes / (1024.0 * 1024 * 1024):F1} ГБ";
+        }
+
         public void NavigateToFolder()
         {
-            if (_listView.SelectedItems.Count == 0) return;
-
-            ListViewItem selectedItem = _listView.SelectedItems[0];
-            string fullPath = selectedItem.Tag?.ToString();
-
-            if (selectedItem.Text == "..")
+            if (_listView.SelectedItems.Count > 0)
             {
-                _currentDirectory = Directory.GetParent(_currentDirectory).FullName;
-                RefreshCurrentView();
-            }
-            else if (Directory.Exists(fullPath))
-            {
-                _currentDirectory = fullPath;
-                RefreshCurrentView();
+                ListViewItem selected = _listView.SelectedItems[0];
+                string fullPath = selected.Tag?.ToString();
+
+                if (selected.Text == ".." && Directory.Exists(fullPath))
+                {
+                    _currentDirectory = fullPath;
+                    RefreshCurrentView();
+                }
+                else if (Directory.Exists(fullPath))
+                {
+                    _currentDirectory = fullPath;
+                    RefreshCurrentView();
+                }
             }
         }
 

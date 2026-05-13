@@ -9,3 +9,14 @@ C:\Users\artem\OneDrive\Desktop\FileExploreApp\FileExploreApp\bin\Debug\FileExpl
 C:\Users\artem\OneDrive\Desktop\FileExploreApp\FileExploreApp\obj\Debug\FileExploreApp.exe
 C:\Users\artem\OneDrive\Desktop\FileExploreApp\FileExploreApp\obj\Debug\FileExploreApp.pdb
 C:\Users\artem\OneDrive\Desktop\FileExploreApp\FileExploreApp\obj\Debug\FileExploreApp.exe.config
+C:\Users\artem\Source\Repos\FileExploreApp1\FileExploreApp\bin\Debug\FileExploreApp.exe.config
+C:\Users\artem\Source\Repos\FileExploreApp1\FileExploreApp\bin\Debug\FileExploreApp.exe
+C:\Users\artem\Source\Repos\FileExploreApp1\FileExploreApp\bin\Debug\FileExploreApp.pdb
+C:\Users\artem\Source\Repos\FileExploreApp1\FileExploreApp\obj\Debug\FileExploreApp.csproj.AssemblyReference.cache
+C:\Users\artem\Source\Repos\FileExploreApp1\FileExploreApp\obj\Debug\FileExploreApp.exe.config
+C:\Users\artem\Source\Repos\FileExploreApp1\FileExploreApp\obj\Debug\FileExploreApp.MainForm.resources
+C:\Users\artem\Source\Repos\FileExploreApp1\FileExploreApp\obj\Debug\FileExploreApp.Properties.Resources.resources
+C:\Users\artem\Source\Repos\FileExploreApp1\FileExploreApp\obj\Debug\FileExploreApp.csproj.GenerateResource.cache
+C:\Users\artem\Source\Repos\FileExploreApp1\FileExploreApp\obj\Debug\FileExploreApp.csproj.CoreCompileInputs.cache
+C:\Users\artem\Source\Repos\FileExploreApp1\FileExploreApp\obj\Debug\FileExploreApp.exe
+C:\Users\artem\Source\Repos\FileExploreApp1\FileExploreApp\obj\Debug\FileExploreApp.pdb
